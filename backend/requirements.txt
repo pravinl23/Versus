@@ -17,19 +17,17 @@ anthropic==0.7.7
 google-generativeai==0.3.2
 groq==0.3.0
 
-# ML dependencies
-transformers==4.35.0
 
 # Utilities
-pydantic==2.5.0
-httpx==0.25.2
+pydantic>=2.7,<3
+httpx==0.27.2
 python-multipart==0.0.6
 
 # Game-specific and general utilities
 numpy==2.0.0
 
-# NEW: Letta Integration
-letta-client==0.8.0
+# Letta (optional, AI personalities)
+letta-client==0.1.160
 
 # Voice synthesis (optional)
 # elevenlabs==0.2.26  # Optional: for direct ElevenLabs integration

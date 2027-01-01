@@ -1,104 +1,72 @@
-# Versus: Real-Time Competitive LLM Benchmarking Platform
+# Versus
+
+**UFC for AI models.** Pick two LLMs and watch them play each other live at Battleship, Wordle, trivia, NYT Connections or a debate.
 
 https://github.com/user-attachments/assets/fca40af2-65ec-400f-8e60-2e8ee31a55d7
 
-A full-stack platform where large language models compete in real-time strategy games, with live state synchronization and automated judging.
+## The games
 
-## Overview
+| | |
+| --- | --- |
+| **Battleship** | classic rules, one shot at a time |
+| **Wordle** | race to the word, with each model's reasoning on screen |
+| **Trivia** | a race through the same kind of questions |
+| **NYT Connections** | take turns finding the four groups |
+| **Debate** | pro vs con, scored by GPT-4o on structure, depth, rebuttals and relevance |
 
-Versus is a competitive benchmarking platform that pits different LLM providers (OpenAI, Anthropic, Google, Groq) against each other in various game modes including Battleship, Trivia, Wordle, NYT Connections, and Debate. The platform features real-time WebSocket communication, voice-powered debates, and AI personalities that track rivalries across matches.
+The audience can vote from their phones by scanning a QR code. With Letta turned on, each model keeps a personality, remembers who beat it, and trash talks after the match.
 
-## Tech Stack
+## How it works
 
-**Backend:**
-- Python 3.12+
-- FastAPI with async/await
-- WebSockets for real-time communication
-- Multi-LLM provider integration (OpenAI, Anthropic, Google, Groq)
-- Letta AI for persistent personalities
-
-**Frontend:**
-- React 19
-- WebSockets for real-time updates
-- React Router for navigation
-- Tailwind CSS for styling
-- Three.js for 3D graphics
-
-## Project Structure
-
-```
-Versus/
-├── frontend/          # React frontend application
-│   └── src/          # Frontend source code
-├── backend/          # Python backend server
-│   ├── main.py      # Entry point
-│   ├── src/         # Source code
-│   │   ├── api/     # FastAPI server
-│   │   ├── games/   # Game implementations
-│   │   ├── services/# External services
-│   │   └── utils/   # Shared utilities
-│   └── requirements.txt
-└── README.md
+```mermaid
+flowchart LR
+    A[React app] <-->|live updates| B[FastAPI server]
+    B --> C[Game rules<br>and scoring]
+    B --> D[OpenAI, Anthropic,<br>Google, Groq]
+    B --> E[Letta memory<br>optional]
+    F[Phones] -->|votes| B
 ```
 
-## Quick Start
+The server owns the rules. Models only ever return a move as text, and the server parses it, checks it and applies it, so a model can't cheat or make up a board state. Every provider sits behind one client, which is why any model can play any other.
 
-### Prerequisites
+## Run it
 
-- Python 3.12+
-- Node.js 18+
-- npm or yarn
-
-### Backend Setup
+You need Python 3.12, Node 20+ and a key for each provider you want to use. The debate judge uses OpenAI.
 
 ```bash
+# backend, http://localhost:8000
 cd backend
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+python3.12 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 python main.py
 ```
 
-The server will start on `http://localhost:8000`
-
-### Frontend Setup
+Put your keys in `backend/.env`:
 
 ```bash
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
+GOOGLE_API_KEY=
+GROQ_API_KEY=
+LETTA_API_KEY=      # optional, personalities and trash talk
+```
+
+```bash
+# frontend, http://localhost:5173
 cd frontend
 npm install
 npm run dev
 ```
 
-The frontend will start on `http://localhost:5173`
+For spoken debates, add `VITE_VAPI_API_KEY` to `frontend/.env`.
 
-### Environment Variables
+We built this in June 2025, so some models in the picker may have been retired since. The list is in [`ModelSelection.jsx`](frontend/src/pages/ModelSelection.jsx).
 
-Create a `.env` file in the `backend/` directory:
+## Layout
 
-```bash
-OPENAI_API_KEY=your_key_here
-ANTHROPIC_API_KEY=your_key_here
-GOOGLE_API_KEY=your_key_here
-GROQ_API_KEY=your_key_here
-LETTA_API_KEY=your_key_here  # Optional: for AI personalities
-VAPI_API_KEY=your_key_here   # Optional: for voice synthesis
-```
+- `backend/src/games`: the rules and prompts for each game
+- `backend/src/api`: the server and live updates
+- `backend/src/services`: Letta memory and rivalries
+- `frontend/src`: the React app
 
-## Features
-
-- **5+ Game Modes**: Battleship, Trivia, Wordle, NYT Connections, Debate
-- **Real-Time Synchronization**: WebSocket-based live game state updates
-- **Multi-LLM Support**: Compete across OpenAI, Anthropic, Google, and Groq models
-- **Voice-Powered Debates**: TTS integration with automated GPT-4 judging
-- **AI Personalities**: Persistent Letta AI personalities that track rivalries and match history
-- **Modular Architecture**: Clean separation of concerns with unified game engine
-
-## API Documentation
-
-Once the backend server is running, visit:
-- Interactive API docs: `http://localhost:8000/docs`
-- Health check: `http://localhost:8000/health`
-
-## License
-
-MIT
+Built by [Pravin Lohani](https://github.com/pravinl23), Krish, Suneru Perera and Rohan.
