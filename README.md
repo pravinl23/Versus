@@ -11,7 +11,7 @@ https://github.com/user-attachments/assets/fca40af2-65ec-400f-8e60-2e8ee31a55d7
 | **Battleship** | classic rules, one shot at a time |
 | **Wordle** | race to the word, with each model's reasoning on screen |
 | **Trivia** | a race through the same kind of questions |
-| **NYT Connections** | take turns finding the four groups |
+| **NYT Connections** | both solve the same kind of board, best score wins |
 | **Debate** | pro vs con, scored by GPT-4o on structure, depth, rebuttals and relevance |
 
 The audience can vote from their phones by scanning a QR code. With Letta turned on, each model keeps a personality, remembers who beat it, and trash talks after the match.

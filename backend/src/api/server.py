@@ -1375,6 +1375,7 @@ async def test_roast():
 
 # Serve static audio files
 from fastapi.staticfiles import StaticFiles
+os.makedirs("static/interviews", exist_ok=True)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 @app.get("/api/default-models")
